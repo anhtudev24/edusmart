@@ -5,6 +5,7 @@ import jwt from 'jsonwebtoken';
  * Kiểm tra header Authorization: Bearer <token>
  */
 export const authenticate = (req, res, next) => {
+  // 1. Kiểm tra xem người dùng có gửi kèm Token trong Header không
   const authHeader = req.headers.authorization;
 
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
@@ -14,12 +15,16 @@ export const authenticate = (req, res, next) => {
     });
   }
 
+  //Tách lấy token
   const token = authHeader.split(' ')[1];
 
   try {
     const secret = process.env.JWT_SECRET || 'datn_super_secret_jwt_key_2026_f8';
+    // kiểm tra có verify không, nếu có thì giải mã
     const decoded = jwt.verify(token, secret);
-    req.user = decoded; // { id, email, username, role }
+    //gán thông tin user vừa giải mã vào request
+    req.user = decoded; 
+    //Ok thì mới chạy hàm tiếp theo ở Routes
     next();
   } catch (error) {
     return res.status(401).json({
@@ -28,3 +33,4 @@ export const authenticate = (req, res, next) => {
     });
   }
 };
+ 

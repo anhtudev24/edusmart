@@ -46,11 +46,12 @@ export const AuthProvider = ({ children }) => {
 
     verifyUser();
   }, [token]);
-
+  
   const login = (newToken, newUser) => {
     setToken(newToken);
     setUser(newUser);
     localStorage.setItem('token', newToken);
+    // Lưu object user vô localStorage
     localStorage.setItem('user', JSON.stringify(newUser));
   };
 
@@ -73,6 +74,7 @@ export const AuthProvider = ({ children }) => {
 
   //// 1. Khởi tạo state user (lấy từ localStorage nếu trước đó đã đăng nhập)
   return (
+    //gói value vào 
     <AuthContext.Provider value={{ user, token, isAuthenticated, loading, login, logout, updateUser }}>
       {children}
     </AuthContext.Provider>
@@ -81,7 +83,8 @@ export const AuthProvider = ({ children }) => {
 
 // Tạo custom hook 
 export const useAuth = () => {
-  const context = useContext(AuthContext); //lấy toàn bộ {user, token, isAuth}
+  // lấy dữ liệu từ Context Provider gần nhất
+  const context = useContext(AuthContext); //dùng useContext để lấy dữ liệu mà AuthContext gói, lấy toàn bộ {user, token, isAuth}
   if (!context) {
     throw new Error('useAuth must be used within an AuthProvider');
   }

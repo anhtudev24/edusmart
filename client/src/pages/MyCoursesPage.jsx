@@ -22,7 +22,7 @@ const MyCoursesPage = () => {
       setLoading(true);
       setError(null);
       try {
-        const res = await api.get('/enrollments');
+        const res = await api.get('/enrollments'); // gửi request baseUrl/enrollment 
         setCourses(res.data || []);
       } catch (err) {
         console.error('Lỗi tải khóa học đã đăng ký:', err);

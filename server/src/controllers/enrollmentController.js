@@ -57,6 +57,7 @@ export const getMyEnrollments = async (req, res, next) => {
       };
     });
 
+    //Respone về client
     return res.status(200).json({
       success: true,
       count: formatted.length,
@@ -68,7 +69,6 @@ export const getMyEnrollments = async (req, res, next) => {
 };
 
 /**
- * ĐĂNG KÝ HỌC KHÓA HỌC (MIỄN PHÍ HOẶC KÍCH HOẠT)
  * POST /api/v1/enrollments
  */
 export const enrollCourse = async (req, res, next) => {

@@ -11,9 +11,9 @@
 -- 5.  roadmaps          : Lộ trình nghề nghiệp (Lưu JSON: steps_json, skills_json)
 -- 6.  enrollments       : Khóa học của tôi (Tiến độ %, bài học dở, mã chứng chỉ)
 -- 7.  orders            : Đơn hàng & Lịch sử thanh toán (Mã đơn, mã giao dịch, cổng TT)
--- 8.  articles          : Bảng tin công nghệ (Lưu JSON tags_json)
--- 9.  article_comments  : Thảo luận & bình luận (Hỗ trợ trả lời lồng nhau qua parent_id)
--- 10. notifications     : Chuông thông báo Header & Nhật ký trang Hoạt động
+-- 8.  notifications     : Chuông thông báo Header & Nhật ký trang Hoạt động
+-- 9.  study_sessions    : Phiên học Pomodoro (thống kê thời gian học)
+-- 10. study_schedules   : Lịch học cá nhân (theo ngày trong tuần)
 -- ==============================================================================
 
 CREATE DATABASE IF NOT EXISTS `datn_learning_db` 
@@ -25,8 +25,6 @@ USE `datn_learning_db`;
 SET FOREIGN_KEY_CHECKS = 0;
 
 DROP TABLE IF EXISTS `notifications`;
-DROP TABLE IF EXISTS `article_comments`;
-DROP TABLE IF EXISTS `articles`;
 DROP TABLE IF EXISTS `orders`;
 DROP TABLE IF EXISTS `enrollments`;
 DROP TABLE IF EXISTS `roadmaps`;
@@ -192,50 +190,6 @@ CREATE TABLE `orders` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ==============================================================================
--- 8. BẢNG BÀI VIẾT (ARTICLES)
--- Trang Bảng tin cộng đồng (/bang-tin)
--- Tận dụng JSON: Lưu mảng tags (tags_json: ["React.js", "Node.js"]),
--- loại bỏ 2 bảng phụ liên kết tags
--- ==============================================================================
-CREATE TABLE `articles` (
-  `id` BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  `author_id` BIGINT UNSIGNED NOT NULL COMMENT 'Khóa ngoại tác giả bài viết',
-  `title` VARCHAR(255) NOT NULL COMMENT 'Tiêu đề bài viết',
-  `slug` VARCHAR(280) NOT NULL UNIQUE COMMENT 'Đường dẫn bài viết',
-  `summary` TEXT NOT NULL COMMENT 'Tóm tắt ngắn hiển thị ở danh sách',
-  `content` LONGTEXT NOT NULL COMMENT 'Nội dung chi tiết bài viết',
-  `thumbnail_url` VARCHAR(255) NULL COMMENT 'Ảnh đại diện bài viết',
-  `category` ENUM('frontend', 'backend', 'devops', 'career', 'tips') NOT NULL DEFAULT 'frontend' COMMENT 'Danh mục bài viết',
-  `read_time_minutes` INT DEFAULT 5 COMMENT 'Thời gian ước tính đọc',
-  `tags_json` JSON NOT NULL COMMENT 'Mảng tags: ["Node.js", "TypeScript", "Architecture"]',
-  `views_count` INT DEFAULT 0 COMMENT 'Lượt xem',
-  `likes_count` INT DEFAULT 0 COMMENT 'Lượt thích',
-  `comments_count` INT DEFAULT 0 COMMENT 'Tổng số bình luận',
-  `is_published` BOOLEAN DEFAULT TRUE COMMENT 'Trạng thái hiển thị',
-  `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
-  `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  CONSTRAINT `fk_articles_author` FOREIGN KEY (`author_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
-  INDEX `idx_articles_category` (`category`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- ==============================================================================
--- 9. BẢNG BÌNH LUẬN BÀI VIẾT (ARTICLE_COMMENTS)
--- Thảo luận và bình luận dưới bài viết
--- Hỗ trợ trả lời lồng nhau qua parent_id tự tham chiếu
--- ==============================================================================
-CREATE TABLE `article_comments` (
-  `id` BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  `article_id` BIGINT UNSIGNED NOT NULL COMMENT 'Khóa ngoại bài viết',
-  `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Khóa ngoại người bình luận',
-  `parent_id` BIGINT UNSIGNED NULL COMMENT 'Khóa ngoại tự tham chiếu để reply bình luận',
-  `content` TEXT NOT NULL COMMENT 'Nội dung bình luận',
-  `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT `fk_comments_article` FOREIGN KEY (`article_id`) REFERENCES `articles` (`id`) ON DELETE CASCADE,
-  CONSTRAINT `fk_comments_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
-  CONSTRAINT `fk_comments_parent` FOREIGN KEY (`parent_id`) REFERENCES `article_comments` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- ==============================================================================
 -- 10. BẢNG THÔNG BÁO & HOẠT ĐỘNG (NOTIFICATIONS)
 -- Phục vụ: Popup Chuông thông báo Header & Trang Hoạt động (/activities)
 -- Tối ưu: Lưu trong 1 bảng duy nhất với ENUM('notification', 'activity')
@@ -345,10 +299,10 @@ INSERT INTO `enrollments` (`id`, `user_id`, `course_id`, `status`, `progress_per
 -- ------------------------------------------------------------------------------
 INSERT INTO `orders` (`id`, `order_code`, `transaction_code`, `user_id`, `course_id`, `amount`, `original_amount`, `payment_method`, `payment_content`, `status`, `created_at`) VALUES
 (1, 'DH-84920', 'TXN-902814', 1, 1, 1299000.00, 2500000.00, 'VNPay QR', 'Thanh toán khóa học Fullstack Web Developer', 'completed', '2026-11-15 14:32:10'),
-(2, 'DH-81203', 'TXN-831902', 1, 3, 699000.00, 1200000.00, 'Chuyển khoản (Vietcombank)', 'Thanh toán khóa học Javascript Nâng Cao', 'completed', '2026-10-02 09:15:44'),
+(2, 'DH-81203', 'TXN-831902', 1, 3, 699000.00, 1200000.00, 'PayOS', 'Thanh toán khóa học Javascript Nâng Cao', 'completed', '2026-10-02 09:15:44'),
 (3, 'DH-79401', 'TXN-761298', 1, 2, 899000.00, 1500000.00, 'MoMo QR', 'Thanh toán khóa học RESTful API Node.js', 'completed', '2026-09-18 16:45:20'),
 (4, 'DH-91044', 'TXN-948102', 1, 5, 1499000.00, 2800000.00, 'VNPay QR', 'Thanh toán khóa học DevOps Nâng Cao AWS', 'completed', '2026-11-01 11:20:05'),
-(5, 'DH-92105', 'TXN-950211', 5, 1, 1299000.00, 2500000.00, 'Chuyển khoản (Vietcombank)', 'Thanh toán khóa học Fullstack Web Developer', 'completed', '2026-11-16 08:30:00');
+(5, 'DH-92105', 'TXN-950211', 5, 1, 1299000.00, 2500000.00, 'PayOS', 'Thanh toán khóa học Fullstack Web Developer', 'completed', '2026-11-16 08:30:00');
 
 -- ------------------------------------------------------------------------------
 -- 8. BẢNG ARTICLES (5 bài viết bảng tin phủ đủ mọi category)

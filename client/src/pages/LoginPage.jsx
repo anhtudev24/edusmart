@@ -61,6 +61,7 @@ const LoginPage = () => {
         throw new Error(res.message || 'Đăng nhập không thành công, vui lòng thử lại');
       }
 
+      //lấy login từ useAuth để lưu token và user vô localStorage
       login(res.data.token, res.data.user);
       setSuccessModal('login');
     } catch (err) {
@@ -104,6 +105,7 @@ const LoginPage = () => {
 
     setLoading(true);
 
+    //gửi req
     try {
       await api.post('/auth/register', {
         name: regName.trim(),
@@ -128,7 +130,7 @@ const LoginPage = () => {
       <header className="auth-topbar">
         <Link to="/" className="auth-topbar__brand">
           <div className="auth-topbar__logo">E</div>
-          <span className="auth-topbar__name">Biến đam mê thành sự nghiệp</span>
+          <span className="auth-topbar__name">Edusmart</span>
         </Link>
         <Link to="/" className="auth-topbar__back">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2">

@@ -3,7 +3,6 @@ import { Routes, Route } from 'react-router-dom';
 import HomePage from '../pages/HomePage';
 import LoginPage from '../pages/LoginPage';
 import RoadmapPage from '../pages/RoadmapPage';
-import NewsfeedPage from '../pages/NewsfeedPage';
 import MyCoursesPage from '../pages/MyCoursesPage';
 import ProfilePage from '../pages/ProfilePage';
 import MyOrdersPage from '../pages/MyOrdersPage';
@@ -12,13 +11,15 @@ import ActivitiesPage from '../pages/ActivitiesPage';
 import ChangePasswordPage from '../pages/ChangePasswordPage';
 import CourseDetailPage from '../pages/CourseDetailPage';
 import LearningPage from '../pages/LearningPage';
+import StudyManagementPage from '../pages/StudyManagementPage';
 
 const AppRoutes = () => {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/lo-trinh" element={<RoadmapPage />} />
-      <Route path="/bang-tin" element={<NewsfeedPage />} />
+      <Route path="/hoc-tap" element={<StudyManagementPage />} />
+      <Route path="/quan-ly-hoc-tap" element={<StudyManagementPage />} />
       <Route path="/khoa-hoc-cua-toi" element={<MyCoursesPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<LoginPage />} />

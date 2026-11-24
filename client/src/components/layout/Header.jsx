@@ -93,7 +93,7 @@ const Header = () => {
       <div className="header__left">
         <Link to="/" className="header__logo">
           <span className="header__logo-icon">ES</span>
-          <span className="header__logo-text">Biến đam mê thành sự nghiệp</span>
+          <span className="header__logo-text">Edusmart</span>
         </Link>
       </div>
 

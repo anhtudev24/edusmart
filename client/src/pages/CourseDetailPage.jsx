@@ -55,7 +55,7 @@ const CourseDetailPage = () => {
 
     const checkEnrollment = async () => {
       try {
-        const res = await api.get('/enrollments');
+        const res = await api.get('/enrollments'); //đưa vào axios 
         if (res.data && Array.isArray(res.data)) {
           const found = res.data.some(
             (e) => e.courseId === course.id || e.slug === course.slug
@@ -512,9 +512,9 @@ const CourseDetailPage = () => {
                       checked={selectedGateway === 'VNPay'}
                       onChange={() => setSelectedGateway('VNPay')}
                     />
-                    <span>VNPay QR (Quét mã ngân hàng)</span>
+                    <span>VNPay (Thanh toàn qua thẻ)</span>
                   </label>
-                  <label className={`gateway-option ${selectedGateway === 'Momo' ? 'active' : ''}`}>
+                  {/* <label className={`gateway-option ${selectedGateway === 'Momo' ? 'active' : ''}`}>
                     <input
                       type="radio"
                       name="gateway"
@@ -523,16 +523,16 @@ const CourseDetailPage = () => {
                       onChange={() => setSelectedGateway('Momo')}
                     />
                     <span>Ví điện tử MoMo</span>
-                  </label>
-                  <label className={`gateway-option ${selectedGateway === 'Chuyển khoản' ? 'active' : ''}`}>
+                  </label> */}
+                  <label className={`gateway-option ${selectedGateway === 'PayOS' ? 'active' : ''}`}>
                     <input
                       type="radio"
                       name="gateway"
-                      value="Chuyển khoản"
-                      checked={selectedGateway === 'Chuyển khoản'}
-                      onChange={() => setSelectedGateway('Chuyển khoản')}
+                      value="PayOS"
+                      checked={selectedGateway === 'PayOS'}
+                      onChange={() => setSelectedGateway('PayOS')}
                     />
-                    <span>Chuyển khoản trực tiếp (Vietcombank)</span>
+                    <span>PayOS (Quét mã QR)</span>
                   </label>
                 </div>
               </div>

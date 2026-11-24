@@ -120,16 +120,7 @@ const RoadmapPage = () => {
         </div>
       )}
 
-      {/* Banner tư vấn lộ trình */}
-      <div className="roadmap-consult-banner">
-        <div className="roadmap-consult-text">
-          <h3>Bạn chưa xác định được lộ trình phù hợp?</h3>
-          <p>Đội ngũ chuyên gia và mentor sẽ tư vấn định hướng 1-1 miễn phí dựa trên năng lực và mục tiêu nghề nghiệp của bạn.</p>
-        </div>
-        <Link to="/register" className="roadmap-consult-btn">
-          Nhận tư vấn miễn phí
-        </Link>
-      </div>
+      
     </div>
   );
 };

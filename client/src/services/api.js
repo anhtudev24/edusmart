@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-// Khởi tạo instance của Axios
+// Khởi tạo instance của Axios cấu hình địa chỉ server
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api/v1',
   headers: {
@@ -9,11 +9,13 @@ const api = axios.create({
   timeout: 10000,
 });
 
-// Interceptor cho Request: tự động đính kèm token nếu đã đăng nhập
+// Interceptor cho Request: đính kèm token nếu đã đăng nhập
 api.interceptors.request.use(
   (config) => {
+    //Đọc token ở storage
     const token = localStorage.getItem('token');
     if (token) {
+      //nếu có token thì gán vào header req
       config.headers.Authorization = `Bearer ${token}`;
     }
     return config;
