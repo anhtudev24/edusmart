@@ -216,6 +216,30 @@ const Header = () => {
 
                   {/* Menu Links */}
                   <ul className="header-dropdown__list">
+                    {/* {user?.role === 'admin' && (
+                      <li>
+                        <Link
+                          to="/admin"
+                          className="header-dropdown__item"
+                          style={{ color: '#ea580c', fontWeight: 700 }}
+                          onClick={() => setShowUserMenu(false)}
+                        >
+                          Trang quản trị Admin
+                        </Link>
+                      </li>
+                    )}
+                    {(user?.role === 'instructor' || user?.role === 'admin') && (
+                      <li>
+                        <Link
+                          to="/instructor"
+                          className="header-dropdown__item"
+                          style={{ color: '#7c3aed', fontWeight: 600 }}
+                          onClick={() => setShowUserMenu(false)}
+                        >
+                          Kênh giảng viên
+                        </Link>
+                      </li>
+                    )} */}
                     <li>
                       <Link
                         to="/profile"

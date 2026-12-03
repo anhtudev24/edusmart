@@ -4,12 +4,20 @@ import Header from './components/layout/Header';
 import Sidebar from './components/layout/Sidebar';
 import Footer from './components/layout/Footer';
 import AppRoutes from './routes/AppRoutes';
+import AiAssistantWidget from './components/common/AiAssistantWidget';
 import './App.css';
 
 function App() {
   const location = useLocation();
   const isAuthRoute = ['/login', '/register'].includes(location.pathname);
   const isLearningRoute = location.pathname.startsWith('/learning/') || location.pathname.startsWith('/hoc-tap/');
+  const isAdminRoute = location.pathname.startsWith('/admin');
+  const isInstructorRoute = location.pathname.startsWith('/instructor');
+
+  // Nếu là trang Admin hoặc Giảng viên, render Layout riêng biệt hoàn toàn
+  if (isAdminRoute || isInstructorRoute) {
+    return <AppRoutes />;
+  }
 
   // Nếu là trang Auth (Login / Register), render độc lập không kèm Header và Sidebar
   if (isAuthRoute) {
@@ -28,6 +36,7 @@ function App() {
         <main className="app__content" style={{ marginLeft: 0, padding: 0, width: '100%' }}>
           <AppRoutes />
         </main>
+        <AiAssistantWidget />
       </div>
     );
   }
@@ -40,6 +49,7 @@ function App() {
         <AppRoutes />
       </main>
       <Footer />
+      <AiAssistantWidget />
     </div>
   );
 }

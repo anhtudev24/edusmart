@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import api from '../services/api';
-import { useAuth } from '../contexts/AuthContext';
+import api from '../../services/api';
+import { useAuth } from '../../contexts/AuthContext';
 import './Auth.css';
 
 const LoginPage = () => {
@@ -63,6 +63,18 @@ const LoginPage = () => {
 
       //lấy login từ useAuth để lưu token và user vô localStorage
       login(res.data.token, res.data.user);
+
+      // Điều hướng thẳng theo role nếu là admin hoặc giảng viên
+      const userRole = res.data.user.role;
+      if (userRole === 'admin') {
+        navigate('/admin', { replace: true });
+        return;
+      }
+      if (userRole === 'instructor') {
+        navigate('/instructor', { replace: true });
+        return;
+      }
+
       setSuccessModal('login');
     } catch (err) {
       setAlert({

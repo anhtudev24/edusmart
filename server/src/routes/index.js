@@ -7,6 +7,9 @@ import orderRoutes from './orderRoutes.js';
 import notificationRoutes from './notificationRoutes.js';
 import studySessionRoutes from './studySessionRoutes.js';
 import studyScheduleRoutes from './studyScheduleRoutes.js';
+import adminRoutes from './adminRoutes.js';
+import instructorRoutes from './instructorRoutes.js';
+import aiRoutes from './aiRoutes.js';
 
 const router = express.Router();
 
@@ -28,5 +31,8 @@ router.use('/orders', orderRoutes);
 router.use('/notifications', notificationRoutes);
 router.use('/study-sessions', studySessionRoutes);
 router.use('/study-schedules', studyScheduleRoutes);
+router.use('/admin', adminRoutes);
+router.use('/instructor', instructorRoutes);
+router.use('/ai', aiRoutes);
 
 export default router;

@@ -33,4 +33,29 @@ export const authenticate = (req, res, next) => {
     });
   }
 };
+
+/**
+ * Middleware phân quyền theo vai trò (Role-Based Access Control)
+ * @param  {...string} allowedRoles - Danh sách role được phép truy cập (vd: 'admin', 'instructor')
+ */
+export const authorize = (...allowedRoles) => {
+  return (req, res, next) => {
+    if (!req.user) {
+      return res.status(401).json({
+        success: false,
+        message: 'Vui lòng đăng nhập để thực hiện chức năng này',
+      });
+    }
+
+    if (!allowedRoles.includes(req.user.role)) {
+      return res.status(403).json({
+        success: false,
+        message: 'Bạn không có quyền truy cập chức năng này',
+      });
+    }
+
+    next();
+  };
+};
+
  
