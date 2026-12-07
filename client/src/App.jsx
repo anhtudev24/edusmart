@@ -9,9 +9,9 @@ import './App.css';
 
 function App() {
   const location = useLocation();
-  const isAuthRoute = ['/login', '/register'].includes(location.pathname);
+  const isAuthRoute = ['/login', '/register'].includes(location.pathname); // true nếu là trang Auth (Login / Register)
   const isLearningRoute = location.pathname.startsWith('/learning/') || location.pathname.startsWith('/hoc-tap/');
-  const isAdminRoute = location.pathname.startsWith('/admin');
+  const isAdminRoute = location.pathname.startsWith('/admin'); // true nếu là trang Admin (AdminLayout)
   const isInstructorRoute = location.pathname.startsWith('/instructor');
 
   // Nếu là trang Admin hoặc Giảng viên, render Layout riêng biệt hoàn toàn

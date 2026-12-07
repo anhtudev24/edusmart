@@ -29,6 +29,9 @@ import AdminOrdersPage from '../pages/admin/AdminOrdersPage';
 // Instructor Pages
 import InstructorLayout from '../pages/instructor/InstructorLayout';
 import InstructorDashboardPage from '../pages/instructor/InstructorDashboardPage';
+import InstructorCoursesPage from '../pages/instructor/InstructorCoursesPage';
+import InstructorStudentsPage from '../pages/instructor/InstructorStudentsPage';
+import InstructorSchedulesPage from '../pages/instructor/InstructorSchedulesPage';
 
 const AppRoutes = () => {
   return (
@@ -84,6 +87,9 @@ const AppRoutes = () => {
         }
       >
         <Route index element={<InstructorDashboardPage />} />
+        <Route path="courses" element={<InstructorCoursesPage />} />
+        <Route path="students" element={<InstructorStudentsPage />} />
+        <Route path="schedules" element={<InstructorSchedulesPage />} />
       </Route>
 
       <Route path="*" element={<h2 style={{ padding: 32 }}>404 — Trang không tồn tại</h2>} />

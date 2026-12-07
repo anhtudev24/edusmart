@@ -62,7 +62,7 @@
   font-size: 20px;
 }
 
-.icon-orange { background: #fff7ed; color: #ea580c; }
+.icon-orange { background: #f5f3ff; color: #7c3aed; }
 .icon-blue { background: #eff6ff; color: #2563eb; }
 .icon-green { background: #f0fdf4; color: #16a34a; }
 .icon-purple { background: #faf5ff; color: #9333ea; }
@@ -118,7 +118,7 @@
 .admin-input:focus,
 .admin-select:focus,
 .admin-textarea:focus {
-  border-color: #f97316;
+  border-color: #7c3aed;
 }
 
 .admin-btn {
@@ -135,12 +135,12 @@
 }
 
 .admin-btn--primary {
-  background: #f97316;
+  background: #7c3aed;
   color: #fff;
 }
 
 .admin-btn--primary:hover {
-  background: #ea580c;
+  background: #6d28d9;
 }
 
 .admin-btn--secondary {
@@ -221,7 +221,7 @@
 
 .badge-student { background: #eff6ff; color: #2563eb; }
 .badge-instructor { background: #faf5ff; color: #9333ea; }
-.badge-admin { background: #fff7ed; color: #ea580c; }
+.badge-admin { background: #f5f3ff; color: #7c3aed; }
 .badge-success { background: #dcfce7; color: #16a34a; }
 .badge-warning { background: #fef9c3; color: #ca8a04; }
 .badge-danger { background: #fee2e2; color: #dc2626; }
@@ -384,7 +384,7 @@
   width: 100%;
   max-width: 42px;
   border-radius: 8px 8px 0 0;
-  background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
+  background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 100%);
   transition: height 0.5s ease, filter 0.2s ease;
   min-height: 6px;
 }
