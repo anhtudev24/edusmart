@@ -17,6 +17,8 @@ import ChangePasswordPage from '../pages/user/ChangePasswordPage';
 import CourseDetailPage from '../pages/user/CourseDetailPage';
 import LearningPage from '../pages/user/LearningPage';
 import StudyManagementPage from '../pages/user/StudyManagementPage';
+import VnpayGatewayPage from '../pages/user/VnpayGatewayPage';
+import VnpayReturnPage from '../pages/user/VnpayReturnPage';
 
 // Admin Pages
 import AdminLayout from '../pages/admin/AdminLayout';
@@ -57,6 +59,8 @@ const AppRoutes = () => {
       <Route path="/profile" element={<ProfilePage />} />
       <Route path="/my-orders" element={<MyOrdersPage />} />
       <Route path="/payment-history" element={<PaymentHistoryPage />} />
+      <Route path="/payment/vnpay-checkout" element={<VnpayGatewayPage />} />
+      <Route path="/payment/vnpay-return" element={<VnpayReturnPage />} />
       <Route path="/activities" element={<ActivitiesPage />} />
       <Route path="/change-password" element={<ChangePasswordPage />} />
       <Route path="/settings" element={<ProfilePage />} />

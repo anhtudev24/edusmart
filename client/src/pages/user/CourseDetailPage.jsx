@@ -129,6 +129,17 @@ const CourseDetailPage = () => {
   const handleConfirmPurchase = async () => {
     setActionLoading(true);
     try {
+      if (selectedGateway === 'VNPay') {
+        const res = await api.post('/orders/vnpay/create', {
+          course_id: course.id, // gửi course_id trong req 
+        });
+        if (res.data?.paymentUrl) {
+          window.location.href = res.data.paymentUrl; //chuyển hướng trình duyệt sang trang thanh toán VNPay
+          return;
+        }
+        throw new Error('Không tạo được liên kết thanh toán VNPay');
+      }
+
       await api.post('/orders', {
         course_id: course.id,
         payment_gateway: selectedGateway,
